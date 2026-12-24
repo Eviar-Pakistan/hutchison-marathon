@@ -1,0 +1,22 @@
+# Secrets
+backend/.env
+.env
+
+# Python
+backend/.venv/
+**/__pycache__/
+**/*.py[cod]
+*.egg-info/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Local MySQL leftovers
+.mysql-data/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
