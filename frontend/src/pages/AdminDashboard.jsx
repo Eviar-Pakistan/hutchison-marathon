@@ -1,12 +1,20 @@
 import { useState } from 'react'
-import { giveWelcomePack, lookupCode, proceedAsIs } from '../api.js'
+import { giveWelcomePack, listRegistrations, lookupCode, proceedAsIs } from '../api.js'
+
+function formatCnic(value) {
+  const digits = (value || '').replace(/\D/g, '')
+  if (digits.length !== 13) return value || ''
+  return `${digits.slice(0, 5)}-${digits.slice(5, 12)}-${digits.slice(12)}`
+}
 
 export default function AdminDashboard({ onLogout }) {
   const [code, setCode] = useState('')
   const [participant, setParticipant] = useState(null)
+  const [allParticipants, setAllParticipants] = useState(null)
   const [error, setError] = useState('')
   const [status, setStatus] = useState('')
   const [loading, setLoading] = useState(false)
+  const [listing, setListing] = useState(false)
   const [acting, setActing] = useState(false)
 
   function logout() {
@@ -25,6 +33,7 @@ export default function AdminDashboard({ onLogout }) {
     setError('')
     setStatus('')
     setParticipant(null)
+    setAllParticipants(null)
     setLoading(true)
     try {
       const data = await lookupCode(code.trim(), authToken())
@@ -37,6 +46,27 @@ export default function AdminDashboard({ onLogout }) {
       setError(err.message)
     } finally {
       setLoading(false)
+    }
+  }
+
+  async function handleShowAll() {
+    setError('')
+    setStatus('')
+    setParticipant(null)
+    setListing(true)
+    try {
+      const data = await listRegistrations(authToken())
+      setAllParticipants(data)
+      setStatus(data.length ? `Showing ${data.length} registrations.` : 'No registrations found.')
+    } catch (err) {
+      if (err.status === 401) {
+        logout()
+        return
+      }
+      setAllParticipants(null)
+      setError(err.message)
+    } finally {
+      setListing(false)
     }
   }
 
@@ -94,6 +124,14 @@ export default function AdminDashboard({ onLogout }) {
               <button type="submit" disabled={loading}>
                 {loading ? 'Searching...' : 'Search'}
               </button>
+              <button
+                type="button"
+                className="secondary"
+                onClick={handleShowAll}
+                disabled={listing}
+              >
+                {listing ? 'Loading...' : 'Show all data'}
+              </button>
             </form>
             {error ? <p className="error banner">{error}</p> : null}
             {status ? <p className="success banner">{status}</p> : null}
@@ -106,7 +144,7 @@ export default function AdminDashboard({ onLogout }) {
                 <div><dt>Name</dt><dd>{participant.full_name}</dd></div>
                 <div><dt>Contact No</dt><dd>{participant.contact_number}</dd></div>
                 <div><dt>Email Address</dt><dd>{participant.email}</dd></div>
-                <div><dt>CNIC Number</dt><dd>{participant.cnic}</dd></div>
+                <div><dt>CNIC Number</dt><dd>{formatCnic(participant.cnic)}</dd></div>
                 <div><dt>Unique Code</dt><dd>{participant.unique_code}</dd></div>
                 <div><dt>Welcome Pack</dt><dd>{participant.welcome_pack === 1 ? 'Given' : 'Not given'}</dd></div>
                 <div><dt>Participate</dt><dd>{participant.participate === 1 ? 'Checked in' : 'Not checked in'}</dd></div>
@@ -128,6 +166,44 @@ export default function AdminDashboard({ onLogout }) {
                 >
                   Proceed as it is
                 </button>
+              </div>
+            </section>
+          ) : null}
+
+          {allParticipants ? (
+            <section className="panel">
+              <h2>All registrations</h2>
+              <div className="data-table-wrap">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Contact</th>
+                      <th>Email</th>
+                      <th>CNIC</th>
+                      <th>Code</th>
+                      <th>Welcome Pack</th>
+                      <th>Participate</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {allParticipants.length ? allParticipants.map((row) => (
+                      <tr key={row.id}>
+                        <td>{row.full_name}</td>
+                        <td>{row.contact_number}</td>
+                        <td>{row.email}</td>
+                        <td>{formatCnic(row.cnic)}</td>
+                        <td>{row.unique_code}</td>
+                        <td>{row.welcome_pack === 1 ? 'Given' : 'Not given'}</td>
+                        <td>{row.participate === 1 ? 'Checked in' : 'Not checked in'}</td>
+                      </tr>
+                    )) : (
+                      <tr>
+                        <td colSpan={7}>No registrations yet.</td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
               </div>
             </section>
           ) : null}

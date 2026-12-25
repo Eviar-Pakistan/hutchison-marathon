@@ -60,6 +60,12 @@ export function lookupCode(code, token) {
   })
 }
 
+export function listRegistrations(token) {
+  return request('/api/admin/registrations/', {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+}
+
 export function giveWelcomePack(id, token) {
   return request(`/api/admin/registrations/${id}/welcome-pack/`, {
     method: 'POST',

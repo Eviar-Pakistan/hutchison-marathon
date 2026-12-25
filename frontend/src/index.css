@@ -437,8 +437,42 @@ button.secondary {
 
 .search-row {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr auto auto;
   gap: 10px;
+}
+
+.data-table-wrap {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  vertical-align: top;
+  font-size: 14px;
+}
+
+.data-table th {
+  font-weight: 700;
+  color: #9be7f2;
+  white-space: nowrap;
+}
+
+.data-table td {
+  color: white;
+}
+
+.admin-page .data-table th,
+.admin-page .data-table td {
+  border-bottom-color: rgba(255, 255, 255, 0.16);
 }
 
 .details {

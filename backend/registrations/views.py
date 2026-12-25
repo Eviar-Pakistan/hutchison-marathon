@@ -112,6 +112,14 @@ class AdminLookupView(APIView):
         return Response(RegistrationDetailSerializer(registration).data)
 
 
+class AdminListView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        registrations = Registration.objects.all().order_by("-created_at")
+        return Response(RegistrationDetailSerializer(registrations, many=True).data)
+
+
 class WelcomePackView(APIView):
     permission_classes = [IsAdminUser]
 
