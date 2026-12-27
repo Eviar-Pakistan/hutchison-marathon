@@ -1,0 +1,41 @@
+000_FULL_COMPOSITE.png	4462x2453	__FULL_COMPOSITE__
+001_Layer_1___Image_Rectangle.png	4001x2251	Layer 1/<Image> + <Rectangle>
+002_Layer_1___Clip_Group____Group.png	1173x658	Layer 1/<Clip Group>/<Group>
+003_Layer_1___Clip_Group____Group.png	973x858	Layer 1/<Clip Group>/<Group>
+004_Layer_1___Clip_Group__GROUP.png	4362x858	Layer 1/<Clip Group>
+005_Layer_1___Path_Path.png	4000x470	Layer 1/<Path> + <Path>
+006_Layer_1__Walk_Together_Grow_Together.png	1150x72	Layer 1/Walk Together, Grow Together
+007_Layer_1___Path_Path.png	1649x100	Layer 1/<Path> + <Path>
+008_Layer_1___Group.png	607x102	Layer 1/<Group>
+009_Layer_1___Group____Group.png	619x54	Layer 1/<Group>/<Group>
+010_Layer_1___Group____Group.png	101x130	Layer 1/<Group>/<Group>
+011_Layer_1___Group__GROUP.png	739x130	Layer 1/<Group>
+012_Layer_1___Group.png	1355x295	Layer 1/<Group>
+013_Layer_1___Compound_Path_Compound_Path_Compound_Path_Path_Compound_Path.png	1722x296	Layer 1/<Compound Path> + <Compound Path> + <Compound Path> + <Path> + <Compound Path>
+014_Layer_1___Clip_Group____Group____Group____Group.png	624x316	Layer 1/<Clip Group>/<Group>/<Group>/<Group>
+015_Layer_1___Clip_Group____Group____Group____Group.png	581x240	Layer 1/<Clip Group>/<Group>/<Group>/<Group>
+016_Layer_1___Clip_Group____Group____Group____Group.png	538x169	Layer 1/<Clip Group>/<Group>/<Group>/<Group>
+017_Layer_1___Clip_Group____Group____Group__GROUP.png	624x316	Layer 1/<Clip Group>/<Group>/<Group>
+018_Layer_1___Clip_Group____Group____Group____Group.png	624x316	Layer 1/<Clip Group>/<Group>/<Group>/<Group>
+019_Layer_1___Clip_Group____Group____Group____Group.png	581x240	Layer 1/<Clip Group>/<Group>/<Group>/<Group>
+020_Layer_1___Clip_Group____Group____Group____Group.png	538x169	Layer 1/<Clip Group>/<Group>/<Group>/<Group>
+021_Layer_1___Clip_Group____Group____Group__GROUP.png	624x316	Layer 1/<Clip Group>/<Group>/<Group>
+022_Layer_1___Clip_Group____Group__GROUP.png	1013x316	Layer 1/<Clip Group>/<Group>
+023_Layer_1___Clip_Group____Rectangle.png	4462x2453	Layer 1/<Clip Group>/<Rectangle>
+024_Layer_1___Clip_Group____Group.png	782x189	Layer 1/<Clip Group>/<Group>
+025_Layer_1___Clip_Group__GROUP.png	1013x316	Layer 1/<Clip Group>
+026_Layer_1___Clip_Group____Group____Group____Group.png	624x316	Layer 1/<Clip Group>/<Group>/<Group>/<Group>
+027_Layer_1___Clip_Group____Group____Group____Group.png	581x240	Layer 1/<Clip Group>/<Group>/<Group>/<Group>
+028_Layer_1___Clip_Group____Group____Group____Group.png	538x169	Layer 1/<Clip Group>/<Group>/<Group>/<Group>
+029_Layer_1___Clip_Group____Group____Group__GROUP.png	624x316	Layer 1/<Clip Group>/<Group>/<Group>
+030_Layer_1___Clip_Group____Group____Group____Group.png	624x316	Layer 1/<Clip Group>/<Group>/<Group>/<Group>
+031_Layer_1___Clip_Group____Group____Group____Group.png	581x240	Layer 1/<Clip Group>/<Group>/<Group>/<Group>
+032_Layer_1___Clip_Group____Group____Group____Group.png	538x169	Layer 1/<Clip Group>/<Group>/<Group>/<Group>
+033_Layer_1___Clip_Group____Group____Group__GROUP.png	624x316	Layer 1/<Clip Group>/<Group>/<Group>
+034_Layer_1___Clip_Group____Group__GROUP.png	1013x316	Layer 1/<Clip Group>/<Group>
+035_Layer_1___Clip_Group____Rectangle.png	4462x2453	Layer 1/<Clip Group>/<Rectangle>
+036_Layer_1___Clip_Group____Group.png	782x189	Layer 1/<Clip Group>/<Group>
+037_Layer_1___Clip_Group__GROUP.png	1013x316	Layer 1/<Clip Group>
+038_Layer_1___Compound_Path_Rectangle.png	2507x398	Layer 1/<Compound Path> + <Rectangle>
+039_Layer_1___Group.png	298x295	Layer 1/<Group>
+040_Layer_1__GROUP.png	4462x2379	Layer 1

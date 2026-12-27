@@ -1,6 +1,13 @@
 # Secrets
 backend/.env
 .env
+ssl-upload/
+*.zip
+*.crt
+*.ca-bundle
+*.p7b
+*.key
+*.pem
 
 # Python
 backend/.venv/
@@ -20,3 +27,19 @@ frontend/dist/
 Thumbs.db
 .idea/
 .vscode/
+
+# Chrome browser profiles
+frontend/.chrome-kv-match*/
+# Ignore all Chrome automation profiles
+frontend/.chrome-kv-*/
+# Browser caches
+**/Cache/
+**/Code Cache/
+**/GPUCache/
+**/ShaderCache/
+**/DawnGraphiteCache/
+**/DawnWebGPUCache/
+
+# Node
+node_modules/
+dist/

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { registerParticipant } from '../api.js'
 import {
   formatCnic,
@@ -92,14 +91,6 @@ export default function Register() {
 
   return (
     <div className="form-page">
-      <header className="form-topbar">
-        <Link className="back-link" to="/">Back</Link>
-        <div>
-          <p className="eyebrow light">HutchisonPort</p>
-          <h1>Walkathon 2026</h1>
-        </div>
-      </header>
-
       <main className="form-layout">
         <section className="panel form-panel">
           {result ? (
@@ -110,7 +101,11 @@ export default function Register() {
             </p>
           ) : (
             <>
-              <h2>Fill the form for HutchisonPort Walkathon 2026</h2>
+              <img
+                className="form-center-top"
+                src="/center_top.png"
+                alt="Hutchison Ports Walkathon 2027 Pakistan"
+              />
               <p className="muted">
                 Enter your details below. After you register, a unique code will be sent
                 to your email.
@@ -118,55 +113,63 @@ export default function Register() {
               <form onSubmit={handleSubmit} noValidate>
                 <label>
                   Name
-                  <input
-                    name="full_name"
-                    value={form.full_name}
-                    onChange={(event) => updateField('full_name', event.target.value)}
-                    placeholder="Enter your full name"
-                    autoComplete="name"
-                  />
+                  <span className="glass-input-shell">
+                    <input
+                      name="full_name"
+                      value={form.full_name}
+                      onChange={(event) => updateField('full_name', event.target.value)}
+                      placeholder="Enter your full name"
+                      autoComplete="name"
+                    />
+                  </span>
                   {errors.full_name ? <span className="error">{errors.full_name}</span> : null}
                 </label>
 
                 <label>
                   Contact No
-                  <input
-                    name="contact_number"
-                    value={form.contact_number}
-                    maxLength={13}
-                    onFocus={handleContactFocus}
-                    onChange={(event) => handleContactChange(event.target.value)}
-                    placeholder="+923001234567"
-                    autoComplete="tel"
-                    inputMode="tel"
-                  />
+                  <span className="glass-input-shell">
+                    <input
+                      name="contact_number"
+                      value={form.contact_number}
+                      maxLength={13}
+                      onFocus={handleContactFocus}
+                      onChange={(event) => handleContactChange(event.target.value)}
+                      placeholder="+923001234567"
+                      autoComplete="tel"
+                      inputMode="tel"
+                    />
+                  </span>
                   {errors.contact_number ? <span className="error">{errors.contact_number}</span> : null}
                 </label>
 
                 <label>
                   Email Address
-                  <input
-                    name="email"
-                    type="email"
-                    value={form.email}
-                    onChange={(event) => updateField('email', event.target.value)}
-                    placeholder="name@example.com"
-                    autoComplete="email"
-                  />
+                  <span className="glass-input-shell">
+                    <input
+                      name="email"
+                      type="email"
+                      value={form.email}
+                      onChange={(event) => updateField('email', event.target.value)}
+                      placeholder="name@example.com"
+                      autoComplete="email"
+                    />
+                  </span>
                   {errors.email ? <span className="error">{errors.email}</span> : null}
                 </label>
 
                 <label>
                   CNIC Number
-                  <input
-                    name="cnic"
-                    value={form.cnic}
-                    maxLength={15}
-                    onChange={(event) => handleCnicChange(event.target.value)}
-                    placeholder="35202-1234567-1"
-                    inputMode="numeric"
-                    autoComplete="off"
-                  />
+                  <span className="glass-input-shell">
+                    <input
+                      name="cnic"
+                      value={form.cnic}
+                      maxLength={15}
+                      onChange={(event) => handleCnicChange(event.target.value)}
+                      placeholder="35202-1234567-1"
+                      inputMode="numeric"
+                      autoComplete="off"
+                    />
+                  </span>
                   {errors.cnic ? <span className="error">{errors.cnic}</span> : null}
                 </label>
 

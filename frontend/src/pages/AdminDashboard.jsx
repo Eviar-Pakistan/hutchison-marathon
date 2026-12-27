@@ -100,27 +100,34 @@ export default function AdminDashboard({ onLogout }) {
   const alreadyCheckedIn = participant?.participate === 1
 
   return (
-    <div className="admin-page">
-      <div className="page">
-        <header className="topbar">
-          <div>
-            <p className="eyebrow">HutchisonPort Walkathon 2026</p>
+    <div className="admin-page admin-desk-page">
+      <div className="page admin-desk">
+        <header className="topbar admin-desk-topbar">
+          <img
+            className="admin-desk-logo"
+            src="/center_top.png"
+            alt="Hutchison Ports Walkathon 2027 Pakistan"
+          />
+          <div className="admin-desk-heading">
+            <p className="eyebrow">HutchisonPort Walkathon 2027</p>
             <h1>Check-in Desk</h1>
           </div>
           <button type="button" className="secondary" onClick={logout}>Logout</button>
         </header>
 
-        <main className="layout">
-          <section className="panel">
+        <main className="layout admin-desk-layout">
+          <section className="panel admin-glass-panel">
             <h2>Search unique code</h2>
             <form className="search-row" onSubmit={handleLookup}>
-              <input
-                value={code}
-                onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 5))}
-                placeholder="12345"
-                maxLength={5}
-                inputMode="numeric"
-              />
+              <span className="glass-input-shell search-input-shell">
+                <input
+                  value={code}
+                  onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 5))}
+                  placeholder="12345"
+                  maxLength={5}
+                  inputMode="numeric"
+                />
+              </span>
               <button type="submit" disabled={loading}>
                 {loading ? 'Searching...' : 'Search'}
               </button>
@@ -138,7 +145,7 @@ export default function AdminDashboard({ onLogout }) {
           </section>
 
           {participant ? (
-            <section className="panel">
+            <section className="panel admin-glass-panel">
               <h2>Participant details</h2>
               <dl className="details">
                 <div><dt>Name</dt><dd>{participant.full_name}</dd></div>
@@ -171,7 +178,7 @@ export default function AdminDashboard({ onLogout }) {
           ) : null}
 
           {allParticipants ? (
-            <section className="panel">
+            <section className="panel admin-glass-panel">
               <h2>All registrations</h2>
               <div className="data-table-wrap">
                 <table className="data-table">
