@@ -71,16 +71,6 @@ export default function AdminLogin({
                   {showPassword ? (
                     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
                       <path
-                        d="M3 3l18 18M9.88 9.88A3 3 0 0014.12 14.12M7.5 7.6C5.2 9 3.7 11 3 12c1.2 2.8 4.9 7 9 7 1.5 0 2.9-.4 4.2-1M10.1 5.2A10.3 10.3 0 0112 5c4.1 0 7.8 4.2 9 7-.4 1-1.2 2.3-2.4 3.6"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  ) : (
-                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
-                      <path
                         d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"
                         stroke="currentColor"
                         strokeWidth="2"
@@ -92,6 +82,16 @@ export default function AdminLogin({
                         r="3"
                         stroke="currentColor"
                         strokeWidth="2"
+                      />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+                      <path
+                        d="M3 3l18 18M9.88 9.88A3 3 0 0014.12 14.12M7.5 7.6C5.2 9 3.7 11 3 12c1.2 2.8 4.9 7 9 7 1.5 0 2.9-.4 4.2-1M10.1 5.2A10.3 10.3 0 0112 5c4.1 0 7.8 4.2 9 7-.4 1-1.2 2.3-2.4 3.6"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                       />
                     </svg>
                   )}
