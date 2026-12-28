@@ -1,5 +1,5 @@
 from django.conf import settings
-from django.core.mail import EmailMessage, send_mail
+from django.core.mail import EmailMessage, EmailMultiAlternatives, send_mail
 from django.template.loader import render_to_string
 
 from .certificates import build_certificate_pdf
@@ -31,8 +31,6 @@ def send_registration_email(registration):
 
 
 def send_reminder_email(registration):
-    from django.core.mail import EmailMultiAlternatives
-
     context = {
         "full_name": registration.full_name,
         "unique_code": registration.unique_code,
@@ -59,6 +57,7 @@ def send_reminder_email(registration):
 
 
 def send_certificate_email(registration):
+    """Send one email only: text body + a single PDF attachment."""
     pdf_bytes = build_certificate_pdf(registration.full_name)
     safe_name = "".join(
         ch if ch.isalnum() or ch in (" ", "-", "_") else "_"
@@ -82,4 +81,5 @@ def send_certificate_email(registration):
         to=[registration.email],
     )
     email.attach(filename, pdf_bytes, "application/pdf")
+    # One SMTP send — text + PDF together in the same message
     email.send(fail_silently=False)

@@ -1,5 +1,6 @@
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from django.db.models import F
 from django.utils import timezone
 
 from registrations.emails import send_certificate_email, send_reminder_email
@@ -27,73 +28,116 @@ class Command(BaseCommand):
         limit = max(1, options["limit"])
         job_id = options["job_id"]
 
-        qs = (
-            EmailOutbox.objects.select_related("registration", "job")
-            .filter(status=EmailOutbox.PENDING)
-            .order_by("id")
-        )
-        if job_id:
-            qs = qs.filter(job_id=job_id)
-
-        items = list(qs[:limit])
-        if not items:
-            self.stdout.write("No pending outbox items.")
-            return
-
         touched_jobs = set()
         sent_count = 0
         failed_count = 0
+        processed = 0
 
-        for item in items:
+        while processed < limit:
+            item = self._claim_next_item(job_id)
+            if item is None:
+                break
+
+            processed += 1
             touched_jobs.add(item.job_id)
             self._mark_job_running(item.job)
 
             try:
-                self._send_item(item)
+                sent = self._send_item(item)
                 with transaction.atomic():
                     item.status = EmailOutbox.SENT
                     item.sent_at = timezone.now()
-                    item.attempts += 1
                     item.last_error = ""
-                    item.save(
-                        update_fields=["status", "sent_at", "attempts", "last_error"]
-                    )
-                    self._mark_registration_sent(item)
+                    item.save(update_fields=["status", "sent_at", "last_error"])
+                    if sent:
+                        self._mark_registration_sent(item)
                 sent_count += 1
             except Exception as exc:  # noqa: BLE001 - worker must continue
+                # Keep registration claimed on failure so a timeout after Gmail
+                # accepted the mail cannot produce a second delivery on retry.
+                # Ops "Retry failed" clears the claim intentionally.
                 with transaction.atomic():
                     item.status = EmailOutbox.FAILED
-                    item.attempts += 1
                     item.last_error = str(exc)[:2000]
-                    item.save(update_fields=["status", "attempts", "last_error"])
+                    item.save(update_fields=["status", "last_error"])
                 failed_count += 1
                 self.stderr.write(
                     f"Failed outbox #{item.id} ({item.job_type}): {exc}"
                 )
+
+        if processed == 0:
+            self.stdout.write("No pending outbox items.")
+            return
 
         for job_pk in touched_jobs:
             self._refresh_job_status(job_pk)
 
         self.stdout.write(
             self.style.SUCCESS(
-                f"Processed {len(items)} item(s): {sent_count} sent, {failed_count} failed."
+                f"Processed {processed} item(s): {sent_count} sent, {failed_count} failed."
             )
         )
 
+    def _claim_next_item(self, job_id):
+        """
+        Move one pending row to processing in a single UPDATE so overlapping
+        cron runs cannot pick the same certificate twice while SMTP is slow.
+        """
+        with transaction.atomic():
+            qs = (
+                EmailOutbox.objects.select_for_update(skip_locked=True)
+                .filter(status=EmailOutbox.PENDING)
+                .order_by("id")
+            )
+            if job_id:
+                qs = qs.filter(job_id=job_id)
+            item = qs.first()
+            if item is None:
+                return None
+
+            claimed = EmailOutbox.objects.filter(
+                pk=item.pk, status=EmailOutbox.PENDING
+            ).update(
+                status=EmailOutbox.PROCESSING,
+                attempts=F("attempts") + 1,
+            )
+            if not claimed:
+                return None
+
+            return (
+                EmailOutbox.objects.select_related("registration", "job").get(pk=item.pk)
+            )
+
     def _send_item(self, item):
-        registration = item.registration
+        """
+        Claim the registration flag BEFORE SMTP so a timeout/retry cannot
+        deliver a second real email. Returns False if already claimed/sent.
+        """
+        now = timezone.now()
         if item.job_type == EmailJob.REMINDER:
-            if registration.reminder_sent:
-                return
-            send_reminder_email(registration)
-        elif item.job_type == EmailJob.CERTIFICATE:
-            if registration.certificate_sent:
-                return
+            claimed = Registration.objects.filter(
+                pk=item.registration_id, reminder_sent=False
+            ).update(reminder_sent=True, reminder_sent_at=now)
+            if not claimed:
+                return False
+            send_reminder_email(item.registration)
+            return True
+
+        if item.job_type == EmailJob.CERTIFICATE:
+            registration = item.registration
             if not registration.participate:
                 raise ValueError("Participant is not checked in.")
+            claimed = Registration.objects.filter(
+                pk=item.registration_id,
+                participate=True,
+                certificate_sent=False,
+            ).update(certificate_sent=True, certificate_sent_at=now)
+            if not claimed:
+                return False
             send_certificate_email(registration)
-        else:
-            raise ValueError(f"Unknown job type: {item.job_type}")
+            return True
+
+        raise ValueError(f"Unknown job type: {item.job_type}")
 
     def _mark_registration_sent(self, item):
         now = timezone.now()
@@ -118,7 +162,9 @@ class Command(BaseCommand):
 
     def _refresh_job_status(self, job_id):
         job = EmailJob.objects.get(pk=job_id)
-        pending = job.items.filter(status=EmailOutbox.PENDING).count()
+        pending = job.items.filter(
+            status__in=[EmailOutbox.PENDING, EmailOutbox.PROCESSING]
+        ).count()
         sent = job.items.filter(status=EmailOutbox.SENT).count()
         failed = job.items.filter(status=EmailOutbox.FAILED).count()
         total = job.items.count()

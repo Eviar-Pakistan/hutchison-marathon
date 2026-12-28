@@ -148,6 +148,17 @@ class OpsJobRetryFailedView(APIView):
 
         with transaction.atomic():
             for item in failed_items:
+                # Clear send flags so the worker can claim and send again
+                if item.job_type == EmailJob.REMINDER:
+                    Registration.objects.filter(pk=item.registration_id).update(
+                        reminder_sent=False,
+                        reminder_sent_at=None,
+                    )
+                elif item.job_type == EmailJob.CERTIFICATE:
+                    Registration.objects.filter(pk=item.registration_id).update(
+                        certificate_sent=False,
+                        certificate_sent_at=None,
+                    )
                 item.status = EmailOutbox.PENDING
                 item.last_error = ""
                 item.save(update_fields=["status", "last_error"])
