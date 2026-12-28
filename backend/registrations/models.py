@@ -71,10 +71,12 @@ class EmailJob(models.Model):
 
 class EmailOutbox(models.Model):
     PENDING = "pending"
+    PROCESSING = "processing"
     SENT = "sent"
     FAILED = "failed"
     STATUS_CHOICES = [
         (PENDING, "Pending"),
+        (PROCESSING, "Processing"),
         (SENT, "Sent"),
         (FAILED, "Failed"),
     ]
