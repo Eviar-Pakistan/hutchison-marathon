@@ -38,6 +38,75 @@ body {
 
 button, input { font: inherit; }
 
+.kv1-page {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #06325c;
+}
+
+.kv1-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.kv1-sheet {
+  position: absolute;
+  left: 50%;
+  width: min(100vw, calc(100dvh * 1080 / 1920));
+  height: min(100dvh, calc(100vw * 1920 / 1080));
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.kv1-sheet-top {
+  top: 0;
+}
+
+.kv1-sheet-bottom {
+  bottom: 0;
+}
+
+.kv1-sheet-mid {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.kv1-sheet img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.kv1-register {
+  position: absolute;
+  left: 22%;
+  top: 59.5%;
+  width: 55.8%;
+  height: 7.9%;
+  z-index: 5;
+  pointer-events: auto;
+  color: transparent;
+  font-size: 0;
+  border-radius: 14px;
+}
+
+.kv1-register:focus-visible {
+  outline: 2px solid #ffe14a;
+  outline-offset: 3px;
+}
+
 .landing-page {
   min-height: 100dvh;
   height: 100dvh;
@@ -230,6 +299,253 @@ button, input { font: inherit; }
     opacity: 0;
     border-color: rgba(255, 255, 255, 0);
   }
+}
+
+.reg-page {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #06325c;
+  font-family: "VerlagBold", "Segoe UI", sans-serif;
+}
+
+.reg-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.reg-sheet {
+  position: absolute;
+  left: 50%;
+  width: min(100vw, calc(100dvh * 1080 / 1920));
+  height: min(100dvh, calc(100vw * 1920 / 1080));
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.reg-sheet-top { top: 0; }
+.reg-sheet-bottom { bottom: 0; }
+
+.reg-sheet img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.reg-main {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(168px, 44vw, 250px) clamp(16px, 5vw, 28px) clamp(108px, 26vw, 150px);
+}
+
+.reg-lead {
+  margin: 0 0 14px;
+  max-width: 34ch;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(13px, 3.4vw, 16px);
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.reg-card {
+  width: min(100%, 420px);
+  display: grid;
+  gap: clamp(8px, 1.6vh, 14px);
+  margin: 0;
+  padding: clamp(14px, 3.2vw, 22px) clamp(14px, 4vw, 22px) clamp(16px, 3vh, 22px);
+  border-radius: 22px;
+  background: rgba(8, 36, 78, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.reg-card label {
+  display: grid;
+  gap: 6px;
+  color: #fff;
+  font-size: clamp(13px, 3.4vw, 16px);
+  font-weight: 700;
+}
+
+.reg-card input {
+  width: 100%;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  background: rgba(6, 28, 62, 0.35);
+  color: #fff;
+  padding: clamp(9px, 1.5vh, 12px) 16px;
+  font-family: "Segoe UI", sans-serif;
+  font-weight: 500;
+  font-size: clamp(13px, 3.2vw, 15px);
+}
+
+.reg-card input::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+  font-style: italic;
+}
+
+.reg-card input:focus {
+  outline: none;
+  border-color: #fff;
+  background: rgba(6, 28, 62, 0.5);
+}
+
+.reg-card button[type="submit"] {
+  justify-self: center;
+  width: min(100%, 250px);
+  margin-top: 4px;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: linear-gradient(180deg, #3d86d4 0%, #1f5fa8 100%);
+  color: #fff;
+  font-family: "VerlagBold", "Segoe UI", sans-serif;
+  font-size: clamp(14px, 3.6vw, 16px);
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 18px rgba(0, 20, 50, 0.28);
+}
+
+.reg-error {
+  color: #ffd0c8;
+  font-size: 12px;
+  font-weight: 600;
+  padding-left: 12px;
+}
+
+.reg-error-banner {
+  margin: 0;
+  text-align: center;
+  padding-left: 0;
+}
+
+.reg-main-done {
+  justify-content: center;
+  padding-top: clamp(128px, 28vw, 190px);
+  padding-bottom: clamp(168px, 32vh, 260px);
+}
+
+.reg-done {
+  position: relative;
+  width: min(86vw, 360px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.reg-done-mark {
+  position: relative;
+  width: min(72vw, 280px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.reg-done-envelope {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-height: 26vh;
+  height: auto;
+  object-fit: contain;
+}
+
+.reg-done-panel {
+  position: relative;
+  z-index: 0;
+  width: 91%;
+  margin-top: -8px;
+  padding: 12px 10px 14px;
+  box-sizing: border-box;
+}
+
+.reg-done-shadow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  pointer-events: none;
+}
+
+.reg-done-copy {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  color: #fff;
+  font-family: "VerlagBold", "Segoe UI", sans-serif;
+  font-size: clamp(13px, 3.4vw, 16px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Shadow box under the envelope only — sized per phone class */
+@media (max-width: 375px), (max-height: 700px) {
+  .reg-done-panel {
+    width: 68%;
+    margin-top: -8px;
+    padding: 30px 10px 30px;
+  }
+
+  .reg-done-copy {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+}
+
+@media (min-width: 376px) and (max-width: 413px) and (min-height: 701px) {
+  .reg-done-panel {
+    width: 84%;
+    margin-top: -8px;
+    padding: 30px 10px 30px;
+  }
+
+  .reg-done-copy {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 414px) and (min-height: 800px) {
+  .reg-done-panel {
+    width: 89%;
+    margin-top: -8px;
+    padding: 30px 10px 30px;
+  }
+
+  .reg-done-copy {
+    font-size: 16px;
+  }
+}
+
+.reg-nishan {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  width: min(92vw, 460px);
+  max-height: 26vh;
+  object-fit: contain;
+  object-position: bottom center;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 .form-page {

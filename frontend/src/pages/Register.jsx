@@ -90,99 +90,115 @@ export default function Register() {
   }
 
   return (
-    <div className="form-page">
-      <main className="form-layout">
-        <section className="panel form-panel">
-          {result ? (
-            <p className="submit-success">
-              {result.email_sent
-                ? 'The form has been submitted. Check your email for the code.'
-                : 'The form has been submitted. The confirmation email could not be sent.'}
-            </p>
-          ) : (
-            <>
-              <img
-                className="form-center-top"
-                src="/center_top.png"
-                alt="Hutchison Ports Walkathon 2027 Pakistan"
-              />
-              <p className="muted">
-                Enter your details below. After you register, a unique code will be sent
-                to your email.
+    <main className="reg-page">
+      <img className="reg-bg" src="/1x/Main Gradient.png" alt="" />
+
+      <div className="reg-sheet reg-sheet-top" aria-hidden="true">
+        <img src="/1x/Top Banner.png" alt="" />
+        <img src="/1x/Ribbon.png" alt="" />
+        <img src="/1x/Main Logo.png" alt="" />
+      </div>
+
+      <div className={`reg-main${result ? ' reg-main-done' : ''}`}>
+        {result ? (
+          <div className="reg-done">
+            <div className="reg-done-mark">
+              <img className="reg-done-envelope" src="/1x/Envelop.png" alt="" />
+              <div className="reg-done-panel">
+                <img className="reg-done-shadow" src="/1x/Shaodw.png" alt="" />
+                <p className="reg-done-copy">
+                  The form has been submitted. Check your email for the code.
+                </p>
+              </div>
+            </div>
+            {result.email_sent ? null : (
+              <p className="reg-error reg-error-banner">
+                The confirmation email could not be sent.
               </p>
-              <form onSubmit={handleSubmit} noValidate>
-                <label>
-                  Name
-                  <span className="glass-input-shell">
-                    <input
-                      name="full_name"
-                      value={form.full_name}
-                      onChange={(event) => updateField('full_name', event.target.value)}
-                      placeholder="Enter your full name"
-                      autoComplete="name"
-                    />
-                  </span>
-                  {errors.full_name ? <span className="error">{errors.full_name}</span> : null}
-                </label>
+            )}
+          </div>
+        ) : (
+          <>
+            <p className="reg-lead">
+              Enter your details below. After you register, a unique code will be sent to your email.
+            </p>
+            <form className="reg-card" onSubmit={handleSubmit} noValidate>
+              <label>
+                Name
+                <input
+                  name="full_name"
+                  value={form.full_name}
+                  onChange={(event) => updateField('full_name', event.target.value)}
+                  placeholder="Enter you full name"
+                  autoComplete="name"
+                />
+                {errors.full_name ? <span className="reg-error">{errors.full_name}</span> : null}
+              </label>
 
-                <label>
-                  Contact No
-                  <span className="glass-input-shell">
-                    <input
-                      name="contact_number"
-                      value={form.contact_number}
-                      maxLength={13}
-                      onFocus={handleContactFocus}
-                      onChange={(event) => handleContactChange(event.target.value)}
-                      placeholder="+923001234567"
-                      autoComplete="tel"
-                      inputMode="tel"
-                    />
-                  </span>
-                  {errors.contact_number ? <span className="error">{errors.contact_number}</span> : null}
-                </label>
+              <label>
+                Contact No
+                <input
+                  name="contact_number"
+                  value={form.contact_number}
+                  maxLength={13}
+                  onFocus={handleContactFocus}
+                  onChange={(event) => handleContactChange(event.target.value)}
+                  placeholder="+92 312 1234567"
+                  autoComplete="tel"
+                  inputMode="tel"
+                />
+                {errors.contact_number ? <span className="reg-error">{errors.contact_number}</span> : null}
+              </label>
 
-                <label>
-                  Email Address
-                  <span className="glass-input-shell">
-                    <input
-                      name="email"
-                      type="email"
-                      value={form.email}
-                      onChange={(event) => updateField('email', event.target.value)}
-                      placeholder="name@example.com"
-                      autoComplete="email"
-                    />
-                  </span>
-                  {errors.email ? <span className="error">{errors.email}</span> : null}
-                </label>
+              <label>
+                Email Address
+                <input
+                  name="email"
+                  type="email"
+                  value={form.email}
+                  onChange={(event) => updateField('email', event.target.value)}
+                  placeholder="name@example.com"
+                  autoComplete="email"
+                />
+                {errors.email ? <span className="reg-error">{errors.email}</span> : null}
+              </label>
 
-                <label>
-                  CNIC Number
-                  <span className="glass-input-shell">
-                    <input
-                      name="cnic"
-                      value={form.cnic}
-                      maxLength={15}
-                      onChange={(event) => handleCnicChange(event.target.value)}
-                      placeholder="35202-1234567-1"
-                      inputMode="numeric"
-                      autoComplete="off"
-                    />
-                  </span>
-                  {errors.cnic ? <span className="error">{errors.cnic}</span> : null}
-                </label>
+              <label>
+                CNIC Number
+                <input
+                  name="cnic"
+                  value={form.cnic}
+                  maxLength={15}
+                  onChange={(event) => handleCnicChange(event.target.value)}
+                  placeholder="35202-1234567-1"
+                  inputMode="numeric"
+                  autoComplete="off"
+                />
+                {errors.cnic ? <span className="reg-error">{errors.cnic}</span> : null}
+              </label>
 
-                {serverError ? <p className="error banner">{serverError}</p> : null}
+              {serverError ? <p className="reg-error reg-error-banner">{serverError}</p> : null}
 
-                <button type="submit" disabled={submitting}>
-                  {submitting ? 'Submitting...' : 'Register'}
-                </button>
-              </form>
-            </>
-          )}
-        </section>
-      </main>
-    </div>
+              <button type="submit" disabled={submitting}>
+                {submitting ? 'Submitting...' : 'REGISTER NOW!'}
+              </button>
+            </form>
+          </>
+        )}
+      </div>
+
+      {result ? (
+        <img
+          className="reg-nishan"
+          src="/1x/Nishan e Pakistan.png"
+          alt="Nishan-e-Pakistan"
+        />
+      ) : (
+        <div className="reg-sheet reg-sheet-bottom" aria-hidden="true">
+          <img src="/1x/Building 2.png" alt="" />
+          <img src="/1x/Bottom Banner 2.png" alt="" />
+        </div>
+      )}
+    </main>
   )
 }
