@@ -405,9 +405,10 @@ button, input { font: inherit; }
 }
 
 .reg-card button[type="submit"] {
+  position: relative;
   justify-self: center;
   width: min(100%, 250px);
-  margin-top: 4px;
+  margin-top: 16px;
   border: 0;
   border-radius: 999px;
   padding: 12px 18px;
@@ -417,6 +418,21 @@ button, input { font: inherit; }
   font-size: clamp(14px, 3.6vw, 16px);
   letter-spacing: 0.04em;
   box-shadow: 0 8px 18px rgba(0, 20, 50, 0.28);
+}
+
+.reg-card button[type="submit"]::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+  animation: register-border-pulse 1.8s ease-out infinite;
+}
+
+.reg-card button[type="submit"]:disabled::after {
+  animation: none;
+  opacity: 0;
 }
 
 .reg-error {
