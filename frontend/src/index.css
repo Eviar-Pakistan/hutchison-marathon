@@ -640,6 +640,56 @@ button, input { font: inherit; }
   background: rgba(8, 40, 72, 0.72);
 }
 
+.panel.form-panel .glass-input-shell--password,
+.admin-page .glass-input-shell--password {
+  position: relative;
+}
+
+.panel.form-panel .glass-input-shell--password input,
+.admin-page .glass-input-shell--password input {
+  padding-right: 52px;
+}
+
+.admin-page button.password-toggle,
+.panel.form-panel button.password-toggle {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.admin-page button.password-toggle:hover,
+.admin-page button.password-toggle:focus-visible,
+.panel.form-panel button.password-toggle:hover,
+.panel.form-panel button.password-toggle:focus-visible {
+  background: rgba(255, 255, 255, 0.32) !important;
+  color: #ffffff !important;
+}
+
+.admin-page button.password-toggle svg,
+.panel.form-panel button.password-toggle svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  pointer-events: none;
+}
+
 @keyframes glass-border-run {
   to {
     --glass-border-angle: 360deg;
@@ -1008,6 +1058,136 @@ button.secondary {
     min-width: 160px;
     padding: 12px 24px;
     font-size: 16px;
+  }
+}
+
+.ops-page .ops-layout {
+  gap: 28px;
+}
+
+.ops-page .ops-layout > .banner {
+  margin: 0;
+}
+
+.ops-page .panel h2 {
+  margin-bottom: 14px;
+}
+
+.ops-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.ops-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.ops-stats span {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9be7f2;
+}
+
+.ops-stats strong {
+  font-size: 1.65rem;
+  color: #fff;
+  font-family: "VerlagBold", "Segoe UI", sans-serif;
+}
+
+.ops-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.ops-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.ops-job-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.ops-job-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.ops-job-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.ops-status {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.ops-status-running,
+.ops-status-pending {
+  background: rgba(47, 128, 237, 0.28);
+}
+
+.ops-status-done {
+  background: rgba(39, 174, 96, 0.3);
+}
+
+.ops-status-failed {
+  background: rgba(192, 57, 43, 0.3);
+}
+
+.ops-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+  margin: 12px 0 14px;
+}
+
+.ops-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1f7a8c, #0b4f96);
+}
+
+@media (max-width: 900px) {
+  .ops-stats,
+  .ops-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ops-page .ops-layout,
+  .ops-grid {
+    gap: 20px;
   }
 }
 

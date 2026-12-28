@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import AdminDashboard from './pages/AdminDashboard.jsx'
 import AdminLogin from './pages/AdminLogin.jsx'
 import Home from './pages/Home.jsx'
+import Ops from './pages/Ops.jsx'
 import Register from './pages/Register.jsx'
 
 function AdminPage() {
@@ -22,6 +23,7 @@ export default function App() {
       <Route path="/register" element={<Register />} />
       <Route path="/admin" element={<AdminPage />} />
       <Route path="/admin/login" element={<Navigate to="/admin" replace />} />
+      <Route path="/ops" element={<Ops />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

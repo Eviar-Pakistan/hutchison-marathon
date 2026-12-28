@@ -22,6 +22,9 @@ frontend/dist/
 # Local MySQL leftovers
 .mysql-data/
 
+# Generated previews
+backend/assets/_preview_cert.pdf
+
 # OS / editor
 .DS_Store
 Thumbs.db

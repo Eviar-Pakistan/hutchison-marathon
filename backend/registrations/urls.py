@@ -1,6 +1,15 @@
 from django.urls import path
 from rest_framework_simplejwt.views import TokenRefreshView
 
+from .ops_views import (
+    OpsCertificatePreviewView,
+    OpsCertificateStartView,
+    OpsJobDetailView,
+    OpsJobRetryFailedView,
+    OpsReminderPreviewView,
+    OpsReminderStartView,
+    OpsSummaryView,
+)
 from .views import (
     AdminListView,
     AdminLoginView,
@@ -25,5 +34,32 @@ urlpatterns = [
         "admin/registrations/<int:pk>/proceed/",
         ProceedView.as_view(),
         name="admin-proceed",
+    ),
+    path("ops/summary/", OpsSummaryView.as_view(), name="ops-summary"),
+    path(
+        "ops/reminders/start/",
+        OpsReminderStartView.as_view(),
+        name="ops-reminders-start",
+    ),
+    path(
+        "ops/reminders/preview/",
+        OpsReminderPreviewView.as_view(),
+        name="ops-reminders-preview",
+    ),
+    path(
+        "ops/certificates/start/",
+        OpsCertificateStartView.as_view(),
+        name="ops-certificates-start",
+    ),
+    path(
+        "ops/certificates/preview/",
+        OpsCertificatePreviewView.as_view(),
+        name="ops-certificates-preview",
+    ),
+    path("ops/jobs/<int:job_id>/", OpsJobDetailView.as_view(), name="ops-job-detail"),
+    path(
+        "ops/jobs/<int:job_id>/retry-failed/",
+        OpsJobRetryFailedView.as_view(),
+        name="ops-job-retry-failed",
     ),
 ]

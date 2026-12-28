@@ -1,6 +1,6 @@
-# HutchisonPort Walkathon 2026 Registration Portal
+# Hutchison Ports Walkathon 2027 Registration Portal
 
-Public registration form, unique email codes, and an admin check-in desk.
+Public registration form, unique email codes, admin check-in, and an Ops control panel for reminder emails and certificates.
 
 ## Stack
 
@@ -35,10 +35,15 @@ python manage.py ensure_admin
 python manage.py runserver 8001
 ```
 
-Admin login (from `.env`):
+Admin check-in login (from `.env`):
 
 - Username: `admin`
 - Password: `WalkathonAdmin2026`
+
+Ops login (`/ops`, from `.env`):
+
+- Username: `ops`
+- Password: `admin@123`
 
 ## 3. Frontend
 
@@ -66,6 +71,35 @@ DEFAULT_FROM_EMAIL=your-gmail@gmail.com
 
 Until Gmail is configured, Django prints the email in the backend terminal.
 
+## 5. Ops panel (reminders + certificates)
+
+Open [http://localhost:5173/ops](http://localhost:5173/ops) and sign in with the same admin JWT as `/admin`.
+
+- **Reminders** — queues HTML reminder emails for registrants who have not received one yet
+- **Certificates** — queues PDF certificates (from `backend/assets/certificate.png` + VerlagBold) for checked-in participants (`participate=true`) who have not received one yet
+
+Jobs enqueue rows in `email_outbox`. Delivery is **not** done inside the start API.
+
+### Outbox worker (cron)
+
+Run this on a schedule (every minute is enough):
+
+```powershell
+cd "d:\Hutch Marathon\backend"
+.\.venv\Scripts\activate
+python manage.py process_email_outbox --limit 30
+```
+
+Windows Task Scheduler example (every 1 minute):
+
+```text
+Program: d:\Hutch Marathon\backend\.venv\Scripts\python.exe
+Arguments: manage.py process_email_outbox --limit 30
+Start in: d:\Hutch Marathon\backend
+```
+
+Optional: `--job-id N` to process only one job.
+
 ## API
 
 - `POST /api/register/`
@@ -73,3 +107,10 @@ Until Gmail is configured, Django prints the email in the backend terminal.
 - `GET /api/admin/lookup/?code=12345`
 - `POST /api/admin/registrations/<id>/welcome-pack/`
 - `POST /api/admin/registrations/<id>/proceed/`
+- `GET /api/ops/summary/`
+- `POST /api/ops/reminders/start/`
+- `GET /api/ops/reminders/preview/`
+- `POST /api/ops/certificates/start/`
+- `GET /api/ops/certificates/preview/`
+- `GET /api/ops/jobs/<id>/`
+- `POST /api/ops/jobs/<id>/retry-failed/`

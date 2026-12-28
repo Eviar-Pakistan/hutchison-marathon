@@ -56,7 +56,7 @@ class RegisterView(APIView):
                 "success": True,
                 "email_sent": True,
                 "message": (
-                    "Thank you for registering for HutchisonPort Walkathon 2026. "
+                    "Thank you for registering for Hutchison Ports Walkathon 2027. "
                     "Please check your email for your unique registration code."
                 ),
             },

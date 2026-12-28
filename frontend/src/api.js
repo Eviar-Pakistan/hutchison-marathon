@@ -79,3 +79,47 @@ export function proceedAsIs(id, token) {
     headers: { Authorization: `Bearer ${token}` },
   })
 }
+
+export function opsSummary(token) {
+  return request('/api/ops/summary/', {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+}
+
+export function startReminderJob(token, audience = 'not_sent') {
+  return request('/api/ops/reminders/start/', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ audience }),
+  })
+}
+
+export function startCertificateJob(token) {
+  return request('/api/ops/certificates/start/', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({}),
+  })
+}
+
+export function getOpsJob(jobId, token) {
+  return request(`/api/ops/jobs/${jobId}/`, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+}
+
+export function retryFailedOpsJob(jobId, token) {
+  return request(`/api/ops/jobs/${jobId}/retry-failed/`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+  })
+}
+
+export function reminderPreviewUrl() {
+  return `${API_BASE}/api/ops/reminders/preview/`
+}
+
+export function certificatePreviewUrl(code = '') {
+  const qs = code ? `?code=${encodeURIComponent(code)}` : ''
+  return `${API_BASE}/api/ops/certificates/preview/${qs}`
+}
