@@ -187,23 +187,7 @@ class OpsCertificatePreviewView(APIView):
     permission_classes = [IsAdminUser]
 
     def get(self, request):
-        code = (request.query_params.get("code") or "").strip().upper()
-        if code:
-            try:
-                registration = Registration.objects.get(unique_code=code)
-                name = registration.full_name
-            except Registration.DoesNotExist:
-                return Response(
-                    {"detail": "No participant found for this code."},
-                    status=status.HTTP_404_NOT_FOUND,
-                )
-        else:
-            sample = (
-                Registration.objects.filter(participate=True)
-                .order_by("-updated_at")
-                .first()
-            )
-            name = sample.full_name if sample else "Sample Participant"
+        name = "your name"
 
         try:
             pdf_bytes = build_certificate_pdf(name)
