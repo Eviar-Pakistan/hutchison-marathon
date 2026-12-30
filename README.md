@@ -55,21 +55,24 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173). The frontend talks to Django at `http://127.0.0.1:8001` because port 8000 may already be in use.
 
-## 4. Gmail SMTP
+## 4. Namecheap Private Email SMTP
 
-Thank-you emails need a Gmail App Password:
+Thank-you emails send from `invites@hutchisonportwalkathon.com`.
 
-1. Google Account → Security → turn on 2-Step Verification
-2. Create an App Password
+1. In Private Email, enable **Connect third-party apps**
+2. Create a mailbox application password
 3. Put these in `backend/.env`:
 
 ```env
-EMAIL_HOST_USER=your-gmail@gmail.com
-EMAIL_HOST_PASSWORD=your16charapppassword
-DEFAULT_FROM_EMAIL=your-gmail@gmail.com
+EMAIL_HOST=mail.privateemail.com
+EMAIL_PORT=587
+EMAIL_USE_TLS=True
+EMAIL_HOST_USER=invites@hutchisonportwalkathon.com
+EMAIL_HOST_PASSWORD=your-mailbox-app-password
+DEFAULT_FROM_EMAIL=invites@hutchisonportwalkathon.com
 ```
 
-Until Gmail is configured, Django prints the email in the backend terminal.
+Until the mailbox password is configured, Django prints the email in the backend terminal.
 
 ## 5. Ops panel (reminders + certificates)
 
